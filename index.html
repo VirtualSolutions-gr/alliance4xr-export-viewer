@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Viewer</title>
+    <meta name="description" content="An interactive 3D scene for the browser, VR and AR" />
+    <link rel="stylesheet" href="css/viewer.css" />
+  </head>
+  <body>
+    <div id="loadingOverlay">
+      <h1 class="scene-title">XR scene</h1>
+      <div class="spinner"></div>
+      <div id="loadingMsg">Loading the scene…</div>
+    </div>
+
+    <div id="titleBar" class="scene-title">XR scene</div>
+    <canvas id="renderCanvas"></canvas>
+    <div id="infoBar">Orbit: Left-click drag · Zoom: Scroll · Pan: Right-click drag</div>
+    <button id="xrButton"></button>
+
+    <!-- AR on a phone: shown over the camera's picture -->
+    <div id="ar-overlay" class="ar-overlay ar-hidden">
+      <button id="arExitBtn" class="ar-exit-btn" title="Exit AR">✕</button>
+      <div id="arPlacementHint" class="ar-hint"></div>
+      <div id="arControls" class="ar-controls ar-hidden">
+        <button id="arScaleBtn" class="ar-btn" title="Change size">
+          <span id="arScaleIcon"></span>
+          <span id="arScaleLabel"></span>
+        </button>
+        <button id="arRepositionBtn" class="ar-btn" title="Reposition">
+          <span>⊕</span>
+          <span>Reposition</span>
+        </button>
+      </div>
+      <div id="arTeleportHint" class="ar-hint ar-hint-bottom ar-hidden">Double-tap to teleport</div>
+    </div>
+
+    <!-- Shown on phones held upright -->
+    <div class="portrait-warning">
+      <div class="portrait-warning-content">
+        <div class="portrait-icon">🔄</div>
+        <div class="portrait-title">Please Rotate Device</div>
+        <div class="portrait-subtitle">Landscape mode is required for the best experience.</div>
+      </div>
+    </div>
+
+    <!-- Keep Babylon.js at 8.50.2: version 9 breaks Gaussian splats on Quest headsets -->
+    <script src="https://cdn.jsdelivr.net/npm/babylonjs@8.50.2/babylon.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@8.50.2/babylonjs.loaders.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/babylonjs-gui@8.50.2/babylon.gui.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web-ifc@0.0.71/web-ifc-api-iife.js"></script>
+    <script src="https://cdn.babylonjs.com/havok/HavokPhysics_umd.js"></script>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
